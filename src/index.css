@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+@theme {
+  /* Core surfaces */
+  --color-canvas: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-sidebar: #141526;
+  --color-text: #182230;
+  --color-background: #f6f8fb;
+
+  /* Primary */
+  --color-primary-50: #eeeefb;
+  --color-primary-100: #dedcf7;
+  --color-primary-200: #c3c0f0;
+  --color-primary-500: #5b5bd6;
+  --color-primary-600: #4a4ac4;
+  --color-primary-700: #3d3da6;
+
+  /* Muted / neutral */
+  --color-muted-50: #f3f4f6;
+  --color-muted-100: #e5e7eb;
+  --color-muted-500: #667085;
+  --color-muted-600: #52596b;
+  --color-muted-700: #3f4451;
+
+  /* Success */
+  --color-success-50: #e6f4ee;
+  --color-success-100: #cbeada;
+  --color-success-500: #1da06b;
+  --color-success-600: #168a5b;
+  --color-success-700: #116d48;
+
+  /* Warning */
+  --color-warning-50: #fdf1e2;
+  --color-warning-100: #fbe3c2;
+  --color-warning-500: #d17e0e;
+  --color-warning-600: #b66a09;
+  --color-warning-700: #8f5407;
+
+  /* Danger */
+  --color-danger-50: #fceaea;
+  --color-danger-100: #f8d4d4;
+  --color-danger-500: #dc5c5c;
+  --color-danger-600: #d04444;
+  --color-danger-700: #a83636;
+}
+
+html,
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+}
+
+/* Typography scale — Inter, per the Tempo design system */
+@layer base {
+  h1 {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-text);
+  }
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-text);
+  }
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-text);
+  }
+}
+
+@layer components {
+  .text-caption {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* Status / priority badge base + variants, reused across
+     Task List, Kanban, and Gantt so colors stay in sync with
+     the design system instead of each view picking its own
+     Tailwind stock color. */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    line-height: 1.4;
+  }
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+  }
+
+  .badge-primary { background: var(--color-primary-50); color: var(--color-primary-700); }
+  .badge-success { background: var(--color-success-50); color: var(--color-success-700); }
+  .badge-warning { background: var(--color-warning-50); color: var(--color-warning-700); }
+  .badge-danger  { background: var(--color-danger-50);  color: var(--color-danger-700); }
+  .badge-muted   { background: var(--color-muted-50);   color: var(--color-muted-600); }
+
+  .dot-primary { background: var(--color-primary-500); }
+  .dot-success { background: var(--color-success-500); }
+  .dot-warning { background: var(--color-warning-500); }
+  .dot-danger  { background: var(--color-danger-500); }
+  .dot-muted   { background: var(--color-muted-500); }
+}
